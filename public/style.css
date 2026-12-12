@@ -1,0 +1,168 @@
+/* public/style.css — styles for the BMI calculator */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  color: #2d3436;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  margin: 0 0 6px;
+  text-align: center;
+  color: #2d3a8c;
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 14px;
+  color: #636e72;
+}
+
+/* Form layout */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+input {
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ccd3e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4a69bd;
+  box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.2);
+}
+
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #4a69bd;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #2d3a8c;
+}
+
+/* Error messages */
+.message {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.message.error {
+  background: #ffe3e3;
+  color: #c0392b;
+  border: 1px solid #f5b7b1;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Result block — color-coded by category */
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid;
+}
+
+.result p {
+  margin: 4px 0;
+}
+
+.result-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.result-value {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.result-category {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.result.underweight { background: #e3f2fd; border-color: #1e88e5; color: #0d47a1; }
+.result.normal      { background: #e8f5e9; border-color: #43a047; color: #1b5e20; }
+.result.overweight  { background: #fff8e1; border-color: #fbc02d; color: #8d6e00; }
+.result.obese       { background: #ffebee; border-color: #e53935; color: #b71c1c; }
+
+/* Legend */
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 13px;
+  color: #636e72;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dot.underweight { background: #1e88e5; }
+.dot.normal      { background: #43a047; }
+.dot.overweight  { background: #fbc02d; }
+.dot.obese       { background: #e53935; }
+
+/* Responsive: smaller screens */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 18px;
+  }
+  .legend {
+    grid-template-columns: 1fr;
+  }
+}
